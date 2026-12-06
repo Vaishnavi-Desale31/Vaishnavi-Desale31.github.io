@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Vaishnavi Desale | Java Backend Developer</title>
   <meta name="description" content="Portfolio of Vaishnavi Desale, Java Backend Developer skilled in Spring Boot, Spring Security, JWT and PostgreSQL." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #0f1020;
@@ -15,6 +18,12 @@
       --muted: #a3a6c8;
       --accent: #8b7bff;
       --accent-2: #ff7eb6;
+
+      /* header colours: change these to restyle the header */
+      --header-bg: rgba(15, 16, 32, .88);
+      --header-link: #a3a6c8;
+      --header-link-hover: #8b7bff;
+      --header-height: 72px;
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -31,9 +40,75 @@
     a { text-decoration: none; color: inherit; }
     ul { list-style: none; }
 
+    /* ---------- Header / Navbar ---------- */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: var(--header-height);
+      background: var(--header-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 8%;
+    }
+    .logo {
+      font-family: "Poppins", sans-serif;
+      font-weight: 700;
+      font-size: 1.4rem;
+      background: linear-gradient(90deg, var(--text), var(--accent));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .logo span { color: var(--accent-2); -webkit-text-fill-color: var(--accent-2); }
+
+    .nav-links { display: flex; align-items: center; gap: 36px; }
+    .nav-links a {
+      font-family: "Poppins", sans-serif;
+      font-weight: 500;
+      font-size: 1rem;
+      color: var(--header-link);
+      padding: 6px 0;
+      position: relative;
+      transition: color .2s;
+    }
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0; bottom: 0;
+      width: 0; height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width .25s;
+    }
+    .nav-links a:hover,
+    .nav-links a.active { color: var(--header-link-hover); }
+    .nav-links a:hover::after,
+    .nav-links a.active::after { width: 100%; }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      width: 42px; height: 42px;
+      cursor: pointer;
+    }
+    .menu-toggle svg { width: 22px; height: 22px; }
+
+    /* anchor links should not hide under the sticky header */
+    section[id] { scroll-margin-top: var(--header-height); }
+
     /* ---------- Hero ---------- */
     .hero {
-      min-height: 100vh;
+      min-height: calc(100vh - var(--header-height));
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -286,6 +361,23 @@
 
     /* ---------- Responsive ---------- */
     @media (max-width: 860px) {
+      .menu-toggle { display: grid; place-items: center; }
+      .nav-links {
+        position: absolute;
+        top: var(--header-height);
+        left: 0; right: 0;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        padding: 12px 8% 20px;
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
+        display: none;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links li { width: 100%; }
+      .nav-links a { display: block; padding: 10px 0; }
+
       .hero { flex-direction: column-reverse; text-align: center; padding-top: 40px; }
       .hero-left p { margin-left: auto; margin-right: auto; }
       .hero-buttons, .social-icons { justify-content: center; }
@@ -297,6 +389,28 @@
   </style>
 </head>
 <body>
+
+  <!-- ========== HEADER ========== -->
+  <header class="site-header">
+    <div class="nav-inner">
+      <a href="#home" class="logo">Vaishnavi<span>.</span></a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#home" class="active">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
   <!-- ========== HERO ========== -->
   <section class="hero" id="home">
@@ -537,6 +651,38 @@
 
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Mobile menu toggle
+    const toggle = document.getElementById("menuToggle");
+    const links = document.getElementById("navLinks");
+    toggle.addEventListener("click", () => {
+      const open = links.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", open);
+    });
+    links.querySelectorAll("a").forEach(a =>
+      a.addEventListener("click", () => {
+        links.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
+      })
+    );
+
+    // Highlight the nav link of the section currently in view
+    const navAnchors = [...links.querySelectorAll("a")];
+    const sections = navAnchors
+      .map(a => document.querySelector(a.getAttribute("href")))
+      .filter(Boolean);
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navAnchors.forEach(a =>
+            a.classList.toggle("active", a.getAttribute("href") === "#" + entry.target.id)
+          );
+        }
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+
+    sections.forEach(s => observer.observe(s));
   </script>
 </body>
 </html>
