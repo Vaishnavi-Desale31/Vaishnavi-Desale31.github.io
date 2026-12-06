@@ -1,310 +1,542 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vaishnavi Desale | Java Backend Developer</title>
-<meta name="description" content="Portfolio of Vaishnavi Desale, Java Backend Developer skilled in Spring Boot, Spring Security, JWT and PostgreSQL.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Raleway:wght@700;800&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg:#070707; --panel:#111111; --panel2:#161616; --border:#232323;
-    --text:#ffffff; --muted:#a3a3a3; --green:#3f9100; --green-bright:#5fd400;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace;background:var(--bg);color:var(--text);line-height:1.7;font-size:15px}
-  h1,h2,h3{font-family:"Raleway","Segoe UI",system-ui,sans-serif;font-weight:800}
-  a{color:inherit;text-decoration:none}
-  .container{max-width:1040px;margin:0 auto;padding:0 24px}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vaishnavi Desale | Java Backend Developer</title>
+  <meta name="description" content="Portfolio of Vaishnavi Desale, Java Backend Developer skilled in Spring Boot, Spring Security, JWT and PostgreSQL." />
+  <style>
+    :root {
+      --bg: #0f1020;
+      --bg-alt: #151732;
+      --card: #1b1e3d;
+      --border: #2a2e57;
+      --text: #e8e9f5;
+      --muted: #a3a6c8;
+      --accent: #8b7bff;
+      --accent-2: #ff7eb6;
+    }
 
-  /* NAV */
-  header{position:sticky;top:0;z-index:20;padding-top:18px;background:linear-gradient(var(--bg) 70%,transparent)}
-  nav{display:flex;align-items:center;justify-content:space-between;gap:20px;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:16px 32px}
-  nav ul{display:flex;gap:40px;list-style:none;flex-wrap:wrap}
-  nav ul a{color:var(--muted);font-size:.85rem;transition:color .2s}
-  nav ul a:hover{color:var(--green-bright)}
-  .social{display:flex;gap:18px}
-  .social a{color:var(--muted);transition:color .2s;display:flex}
-  .social a:hover{color:var(--green-bright)}
-  .social svg{width:18px;height:18px;fill:currentColor}
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
-  /* HERO */
-  .hero{padding:90px 0 60px}
-  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:50px;align-items:center}
-  .hero h1{font-size:clamp(2.2rem,5vw,3.2rem);line-height:1.15;margin-bottom:8px}
-  .hero .role{color:var(--green-bright);font-size:.95rem;margin-bottom:16px;font-weight:500}
-  .hero p.intro{color:var(--muted);font-size:.9rem;max-width:460px;margin-bottom:30px}
-  .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
-  .btn{display:inline-block;background:var(--green);color:#fff;padding:14px 30px;border-radius:6px;font-weight:600;font-size:.88rem;box-shadow:0 0 28px rgba(95,212,0,.28);transition:transform .2s,box-shadow .2s;border:none;cursor:pointer;font-family:inherit}
-  .btn:hover{transform:translateY(-2px);box-shadow:0 0 38px rgba(95,212,0,.45)}
-  .btn.outline{background:transparent;border:1px solid var(--border);box-shadow:none;color:var(--muted)}
-  .btn.outline:hover{border-color:var(--green-bright);color:var(--green-bright);box-shadow:none}
-  .photo{width:min(100%,320px);aspect-ratio:1;border-radius:50%;margin-left:auto;overflow:hidden;border:1px solid var(--border);background:radial-gradient(circle at 30% 25%,#2a3a22,#101510 70%);display:flex;align-items:center;justify-content:center}
-  .photo img{width:100%;height:100%;object-fit:cover;display:block}
-  .photo .initials{font-family:"Raleway",sans-serif;font-weight:800;font-size:5rem;color:var(--green-bright);letter-spacing:.05em}
+    html { scroll-behavior: smooth; }
 
-  /* TECH ROW */
-  .stack{padding:20px 0 70px}
-  .stack .label{color:var(--muted);font-size:.78rem;margin-bottom:18px}
-  .stack-row{display:flex;gap:16px;flex-wrap:wrap}
-  .stack-item{flex:1 1 130px;min-width:130px;text-align:center;background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:18px 12px;font-weight:600;font-size:.88rem;color:#cfcfcf;transition:border-color .2s,color .2s}
-  .stack-item:hover{border-color:var(--green);color:var(--green-bright)}
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
 
-  /* SECTIONS */
-  section.block{padding:70px 0;border-top:1px solid var(--border)}
-  .eyebrow{color:var(--green-bright);font-size:.8rem;margin-bottom:8px}
-  section.block h2{font-size:2rem;margin-bottom:30px}
-  .card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:28px}
-  .about-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:24px}
-  .about-grid p{color:var(--muted);margin-bottom:14px}
-  .facts div{padding:10px 0;border-bottom:1px solid var(--border)}
-  .facts div:last-child{border-bottom:none}
-  .facts small{display:block;color:var(--green-bright);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em}
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
 
-  .chips{display:flex;flex-wrap:wrap;gap:8px}
-  .chip{background:var(--panel2);border:1px solid var(--border);color:#d0d0d0;padding:5px 12px;border-radius:6px;font-size:.78rem}
-  .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
-  .skills-grid h3{font-size:1rem;margin-bottom:14px}
+    /* ---------- Hero ---------- */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      padding: 60px 8%;
+      background: radial-gradient(circle at 80% 20%, rgba(139,123,255,.25), transparent 50%), var(--bg);
+    }
 
-  .project{margin-bottom:24px}
-  .project h3{font-size:1.4rem;margin-bottom:4px}
-  .project .sub{color:var(--green-bright);font-size:.82rem;margin-bottom:16px}
-  .project ul{margin:18px 0 6px 18px;color:var(--muted)}
-  .project li{margin-bottom:8px;font-size:.88rem}
-  .project li::marker{color:var(--green-bright)}
-  .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
-  .links a{border:1px solid var(--border);padding:9px 20px;border-radius:6px;font-size:.82rem;transition:all .2s}
-  .links a:hover{border-color:var(--green-bright);color:var(--green-bright)}
+    .hero-left { flex: 1; max-width: 620px; }
 
-  .edu-title{font-size:1.15rem;margin-bottom:4px}
-  .meta{color:var(--muted);font-size:.85rem}
-  .list-item{padding:16px 0;border-bottom:1px solid var(--border)}
-  .list-item:last-child{border-bottom:none;padding-bottom:0}
-  .list-item:first-child{padding-top:0}
-  .list-item p{color:var(--muted);font-size:.85rem}
-  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}
-  .card h3{margin-bottom:14px;font-size:1.05rem}
+    .hero-tag {
+      display: inline-block;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 8px;
+      letter-spacing: .5px;
+    }
 
-  /* CONTACT */
-  .contact{text-align:center}
-  .contact p{color:var(--muted);max-width:480px;margin:0 auto 28px}
-  .contact .actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+    .hero-left h1 {
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      line-height: 1.1;
+      background: linear-gradient(90deg, var(--text), var(--accent));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
 
-  footer{border-top:1px solid var(--border);text-align:center;padding:28px 0;color:var(--muted);font-size:.8rem}
+    .hero-left h2 { font-size: 1.6rem; margin-top: 12px; }
+    .hero-left h3 { font-size: 1.05rem; color: var(--accent-2); font-weight: 500; margin-top: 6px; }
+    .hero-left p { color: var(--muted); margin-top: 18px; max-width: 520px; }
 
-  @media (max-width:820px){
-    nav{flex-direction:column;padding:16px}
-    nav ul{gap:20px;justify-content:center}
-    .hero{padding:50px 0 40px}
-    .hero-grid,.about-grid,.two-col{grid-template-columns:1fr}
-    .photo{margin:0 auto;order:-1;width:240px}
-  }
-</style>
+    .hero-buttons { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
+
+    .btn, .btn-outline {
+      padding: 12px 26px;
+      border-radius: 999px;
+      font-weight: 600;
+      transition: transform .2s, box-shadow .2s, background .2s;
+    }
+    .btn { background: linear-gradient(90deg, var(--accent), var(--accent-2)); color: #fff; }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(139,123,255,.4); }
+    .btn-outline { border: 2px solid var(--accent); color: var(--accent); }
+    .btn-outline:hover { background: var(--accent); color: #fff; transform: translateY(-2px); }
+
+    .social-icons { display: flex; gap: 16px; margin-top: 28px; }
+    .social-icons a {
+      width: 44px; height: 44px;
+      display: grid; place-items: center;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      transition: color .2s, transform .2s, border-color .2s;
+    }
+    .social-icons a:hover { color: var(--accent); border-color: var(--accent); transform: translateY(-3px); }
+
+    .hero-right { flex: 0 0 auto; }
+    .hero-right img,
+    .photo-placeholder {
+      width: 340px; height: 340px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--accent);
+      box-shadow: 0 0 60px rgba(139,123,255,.35);
+    }
+    .photo-placeholder {
+      place-items: center;
+      font-size: 5rem; font-weight: 700;
+      background: linear-gradient(135deg, var(--card), var(--bg-alt));
+      color: var(--accent);
+    }
+
+    /* ---------- Shared section styles ---------- */
+    .section { padding: 90px 8%; }
+    .section:nth-of-type(even) { background: var(--bg-alt); }
+
+    .section-header { text-align: center; margin-bottom: 50px; }
+    .section-header span {
+      color: var(--accent);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: .85rem;
+    }
+    .section-header h2 { font-size: 2.2rem; margin-top: 6px; }
+    .section-header h2::after {
+      content: "";
+      display: block;
+      width: 60px; height: 4px;
+      margin: 12px auto 0;
+      border-radius: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    }
+
+    /* ---------- About ---------- */
+    .about-container {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 40px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .about-left h3 { font-size: 1.3rem; margin-bottom: 10px; }
+    .about-left p { color: var(--muted); }
+    .career-objective {
+      margin-top: 28px;
+      padding: 22px;
+      border-left: 4px solid var(--accent);
+      background: var(--card);
+      border-radius: 0 14px 14px 0;
+    }
+    .about-right { display: flex; flex-direction: column; gap: 20px; }
+    .highlight-card {
+      padding: 24px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      transition: transform .25s, border-color .25s;
+    }
+    .highlight-card:hover { transform: translateY(-5px); border-color: var(--accent); }
+    .highlight-card h4 { color: var(--accent); margin-bottom: 6px; }
+    .highlight-card p { color: var(--muted); }
+
+    /* ---------- Skills ---------- */
+    .skills-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .skill-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+      transition: transform .25s, border-color .25s;
+    }
+    .skill-box:hover { transform: translateY(-6px); border-color: var(--accent); }
+    .skill-box h3 { color: var(--accent); margin-bottom: 14px; }
+    .skill-box li { padding: 6px 0; color: var(--muted); border-bottom: 1px dashed var(--border); }
+    .skill-box li:last-child { border-bottom: none; }
+
+    /* ---------- Projects ---------- */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 26px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      transition: transform .25s, box-shadow .25s, border-color .25s;
+    }
+    .project-card:hover { transform: translateY(-6px); border-color: var(--accent); box-shadow: 0 12px 30px rgba(0,0,0,.35); }
+    .project-card h3 { margin-bottom: 10px; }
+    .project-sub { color: var(--accent-2); font-size: .85rem; font-weight: 600; margin-bottom: 12px; }
+    .project-points { margin: 4px 0 0; padding-left: 18px; list-style: disc; color: var(--muted); font-size: .92rem; flex: 1; }
+    .project-points li { margin-bottom: 8px; }
+    .project-tech { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0; }
+    .project-tech span {
+      font-size: .78rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(139,123,255,.15);
+      color: var(--accent);
+    }
+    .project-links { display: flex; gap: 20px; }
+    .project-links a { color: var(--accent-2); font-weight: 600; }
+    .project-links a:hover { text-decoration: underline; }
+
+    /* ---------- Education ---------- */
+    .education-card {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      max-width: 800px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 30px;
+    }
+    .edu-icon {
+      flex: 0 0 64px; height: 64px;
+      display: grid; place-items: center;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+    }
+    .edu-content h3 { font-size: 1.2rem; }
+    .edu-content h4 { color: var(--accent); font-weight: 500; margin: 4px 0; }
+    .edu-content p { color: var(--muted); }
+    .edu-content span { color: var(--muted); font-size: .9rem; }
+
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      max-width: 800px;
+      margin: 24px auto 0;
+    }
+    .cert-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px;
+    }
+    .cert-card h3 { color: var(--accent); margin-bottom: 14px; }
+    .cert-item { padding: 10px 0; border-bottom: 1px dashed var(--border); }
+    .cert-item:last-child { border-bottom: none; }
+    .cert-item small { display: block; color: var(--accent-2); margin: 2px 0 4px; }
+    .cert-item p { color: var(--muted); font-size: .9rem; }
+
+    /* ---------- Contact ---------- */
+    .contact-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .contact-card {
+      text-align: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 30px 20px;
+      transition: transform .25s, border-color .25s;
+    }
+    .contact-card:hover { transform: translateY(-5px); border-color: var(--accent); }
+    .contact-card h3 { color: var(--accent); margin-bottom: 8px; }
+    .contact-card p, .contact-card a { color: var(--muted); word-break: break-word; }
+    .contact-card a:hover { color: var(--accent-2); }
+
+    /* ---------- Footer ---------- */
+    .footer {
+      text-align: center;
+      padding: 26px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      font-size: .9rem;
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 860px) {
+      .hero { flex-direction: column-reverse; text-align: center; padding-top: 40px; }
+      .hero-left p { margin-left: auto; margin-right: auto; }
+      .hero-buttons, .social-icons { justify-content: center; }
+      .hero-right img, .photo-placeholder { width: 240px; height: 240px; font-size: 3.5rem; }
+      .about-container { grid-template-columns: 1fr; }
+      .education-card { flex-direction: column; text-align: center; }
+      .section { padding: 70px 6%; }
+    }
+  </style>
 </head>
 <body>
 
-<header>
-  <div class="container">
-    <nav>
-      <ul>
-        <li><a href="#home">Home</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#education">Education</a></li>
-        <li><a href="#contact">Get In Touch</a></li>
-      </ul>
-      <div class="social">
-        <a href="https://www.linkedin.com/in/vaishnavi-desale" target="_blank" rel="noopener" aria-label="LinkedIn">
-          <svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11.5H3V9.75zm6.5 0h3.83v1.57h.06c.53-1 1.84-2.07 3.79-2.07 4.05 0 4.82 2.67 4.82 6.14v5.86h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.73 0-2 1.35-2 2.75v5.29h-4V9.75z"/></svg>
-        </a>
-        <a href="https://github.com/Vaishnavi-Desale31" target="_blank" rel="noopener" aria-label="GitHub">
-          <svg viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
-        </a>
-        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=vaishnavidesale7861@gmail.com" target="_blank" rel="noopener" aria-label="Email">
-          <svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4.6 7H19.4L12 12.2zM4 9.1V17h16V9.1l-8 5.6-8-5.6z"/></svg>
-        </a>
-      </div>
-    </nav>
-  </div>
-</header>
-
-<main>
-  <!-- HERO -->
+  <!-- ========== HERO ========== -->
   <section class="hero" id="home">
-    <div class="container hero-grid">
-      <div>
-        <h1>Vaishnavi Desale</h1>
-        <p class="role">&gt; Java Backend Developer</p>
-        <p class="intro">Information Technology graduate (B.E., 2026) building secure, well-tested backend applications with Java, Spring Boot, Spring Security, JWT and PostgreSQL.</p>
-        <div class="hero-actions">
-          <a class="btn" href="#projects">View my work &gt;</a>
-          <a class="btn outline" href="Vaishnavi%20Desale.pdf" download="Vaishnavi_Desale_Resume.pdf">Download Resume</a>
-          <a class="btn outline" href="#contact">Get in touch</a>
-        </div>
+    <div class="hero-left">
+      <span class="hero-tag">Hello, I'm</span>
+      <h1>Vaishnavi Desale</h1>
+      <h2>Java Backend Developer</h2>
+      <h3>Java | Spring Boot | Spring Security | JWT | PostgreSQL</h3>
+      <p>
+        Information Technology graduate (B.E., 2026) building secure, well-tested backend
+        applications with Java, Spring Boot, Spring Security, JWT and PostgreSQL.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="Vaishnavi%20Desale.pdf" download="Vaishnavi_Desale_Resume.pdf" class="btn">Download Resume</a>
+        <a href="#projects" class="btn-outline">View Projects</a>
       </div>
-      <div class="photo">
-        <img src="photo.jpeg" alt="Vaishnavi Desale" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
-        <span class="initials" style="display:none">VD</span>
+
+      <div class="social-icons">
+        <a href="https://github.com/Vaishnavi-Desale31" target="_blank" rel="noreferrer" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/in/vaishnavi-desale" target="_blank" rel="noreferrer" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+        </a>
+        <a href="mailto:vaishnavidesale7861@gmail.com" aria-label="Email">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+        </a>
       </div>
+    </div>
+
+    <div class="hero-right">
+      <img src="photo.jpeg" alt="Vaishnavi Desale"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='grid'" />
+      <div class="photo-placeholder" style="display:none">VD</div>
     </div>
   </section>
 
-  <!-- TECH STACK -->
-  <div class="container stack">
-    <p class="label">Worked with</p>
-    <div class="stack-row">
-      <div class="stack-item">Java</div>
-      <div class="stack-item">Spring Boot</div>
-      <div class="stack-item">PostgreSQL</div>
-      <div class="stack-item">Docker</div>
-      <div class="stack-item">JUnit 5</div>
-    </div>
-  </div>
-
-  <!-- ABOUT -->
-  <section class="block" id="about">
-    <div class="container">
-      <p class="eyebrow">// about</p>
+  <!-- ========== ABOUT ========== -->
+  <section class="about section" id="about">
+    <div class="section-header">
+      <span>Get To Know Me</span>
       <h2>About Me</h2>
-      <div class="about-grid">
-        <div class="card">
-          <p>I'm an Information Technology graduate targeting Java Backend Developer roles. I built <strong style="color:#fff">StyleSync</strong>, a full-stack fashion e-commerce application using Java 21, Spring Boot, Spring Security, JWT authentication and PostgreSQL.</p>
-          <p>I enjoy building REST APIs, implementing authentication and authorization, managing databases and writing unit tests. I'm comfortable with Core Java, Object-Oriented Programming and backend application development.</p>
+    </div>
+
+    <div class="about-container">
+      <div class="about-left">
+        <h3>Who I Am</h3>
+        <p>
+          I'm <strong>Vaishnavi Desale</strong>, an Information Technology graduate targeting
+          Java Backend Developer roles. I built <strong>StyleSync</strong>, a full-stack fashion
+          e-commerce application using Java 21, Spring Boot, Spring Security, JWT authentication
+          and PostgreSQL.
+        </p>
+        <p style="margin-top:12px">
+          I enjoy building REST APIs, implementing authentication and authorization, managing
+          databases and writing unit tests. I'm comfortable with Core Java, Object-Oriented
+          Programming and backend application development.
+        </p>
+
+        <div class="career-objective">
+          <h3>Career Objective</h3>
+          <p>
+            Seeking a Java Backend Developer opportunity where I can build secure, well-tested
+            applications, contribute to impactful projects and keep growing through collaboration.
+          </p>
         </div>
-        <div class="card facts">
-          <div><small>Location</small>Thane, Mumbai, India</div>
-          <div><small>Degree</small>B.E. Information Technology</div>
-          <div><small>Graduation</small>2026</div>
-          <div><small>Focus</small>Java Backend Development</div>
+      </div>
+
+      <div class="about-right">
+        <div class="highlight-card">
+          <h4>Smart India Hackathon 2026</h4>
+          <p>Participant</p>
+        </div>
+        <div class="highlight-card">
+          <h4>Focus</h4>
+          <p>Java Backend Development</p>
+        </div>
+        <div class="highlight-card">
+          <h4>Location</h4>
+          <p>Thane, Mumbai, India</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- PROJECTS -->
-  <section class="block" id="projects">
-    <div class="container">
-      <p class="eyebrow">// projects</p>
-      <h2>Recent Work</h2>
-
-      <div class="card project">
-        <h3>StyleSync: Fashion E-commerce Application</h3>
-        <p class="sub">Independent full-stack project</p>
-        <div class="chips">
-          <span class="chip">Java 21</span><span class="chip">Spring Boot</span><span class="chip">Spring Security</span><span class="chip">JWT</span><span class="chip">PostgreSQL</span><span class="chip">JUnit 5</span><span class="chip">Mockito</span><span class="chip">Razorpay (Test Mode)</span><span class="chip">HTML</span><span class="chip">JavaScript</span>
-        </div>
-        <ul>
-          <li>Designed and developed a full-stack fashion e-commerce application with a Spring Boot REST backend, PostgreSQL database, HTML/JavaScript storefront and an admin panel.</li>
-          <li>Implemented secure authentication and authorization with Spring Security and JWT, with USER and ADMIN roles plus forgot-password and password-reset functionality.</li>
-          <li>Built product catalogue features with search, sorting and pagination, and role-based product management for administrators.</li>
-          <li>Integrated shopping cart, Buy Now and checkout workflows supporting Cash on Delivery, Razorpay (test mode only, no real payments) and order tracking.</li>
-          <li>Implemented order management, delivery-address snapshots and order status updates from Placed to Delivered.</li>
-          <li>Applied payment security by reading product prices from the database instead of trusting client-side values, and used BigDecimal for monetary calculations.</li>
-          <li>Wrote unit and integration tests with JUnit 5 and Mockito.</li>
-        </ul>
-        <div class="links">
-          <a href="https://stylesync-t7r2.onrender.com" target="_blank" rel="noopener">Live Demo &gt;</a>
-          <a href="https://github.com/Vaishnavi-Desale31/StyleSync" target="_blank" rel="noopener">GitHub &gt;</a>
-        </div>
-      </div>
-
-      <div class="card project">
-        <h3>GestureVoiceAI: Hand Gesture to Speech System</h3>
-        <p class="sub">Final-year team project</p>
-        <div class="chips">
-          <span class="chip">Python</span><span class="chip">OpenCV</span><span class="chip">MediaPipe</span><span class="chip">TensorFlow/Keras</span><span class="chip">pyttsx3</span>
-        </div>
-        <ul>
-          <li>Collaborated on a team-based project that recognizes hand gestures through a webcam and converts them into spoken sentences.</li>
-          <li>Developed an understanding of the project architecture, including hand landmark extraction using MediaPipe, gesture classification using TensorFlow/Keras, and text-to-speech conversion using pyttsx3.</li>
-          <li>Explored the role of image datasets in gesture recognition and gained practical knowledge of how computer vision and machine learning technologies work together.</li>
-        </ul>
-        <div class="links">
-          <a href="https://github.com/Vaishnavi-Desale31/GestureVoiceAI" target="_blank" rel="noopener">GitHub &gt;</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SKILLS -->
-  <section class="block" id="skills">
-    <div class="container">
-      <p class="eyebrow">// skills</p>
+  <!-- ========== SKILLS ========== -->
+  <section class="skills section" id="skills">
+    <div class="section-header">
+      <span>My Expertise</span>
       <h2>Technical Skills</h2>
-      <div class="skills-grid">
-        <div class="card"><h3>Languages</h3>
-          <div class="chips"><span class="chip">Java</span><span class="chip">Core Java</span><span class="chip">SQL</span></div></div>
-        <div class="card"><h3>Frameworks &amp; Libraries</h3>
-          <div class="chips"><span class="chip">Spring Boot</span><span class="chip">Spring Security</span><span class="chip">Spring MVC</span><span class="chip">Hibernate</span><span class="chip">Spring Data JPA</span><span class="chip">JDBC</span></div></div>
-        <div class="card"><h3>Backend Development</h3>
-          <div class="chips"><span class="chip">REST APIs</span><span class="chip">JSON</span><span class="chip">JWT Authentication</span></div></div>
-        <div class="card"><h3>Databases</h3>
-          <div class="chips"><span class="chip">PostgreSQL</span><span class="chip">MySQL</span></div></div>
-        <div class="card"><h3>Development Tools</h3>
-          <div class="chips"><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">Maven</span><span class="chip">Docker</span><span class="chip">Postman</span><span class="chip">IntelliJ IDEA</span><span class="chip">Eclipse</span><span class="chip">VS Code</span></div></div>
-        <div class="card"><h3>Testing &amp; Concepts</h3>
-          <div class="chips"><span class="chip">JUnit 5</span><span class="chip">Mockito</span><span class="chip">OOP</span></div></div>
+    </div>
+
+    <div class="skills-container">
+      <div class="skill-box">
+        <h3>Languages</h3>
+        <ul><li>Java</li><li>Core Java</li><li>SQL</li></ul>
+      </div>
+      <div class="skill-box">
+        <h3>Frameworks &amp; Libraries</h3>
+        <ul><li>Spring Boot</li><li>Spring Security</li><li>Spring MVC</li><li>Hibernate</li><li>Spring Data JPA</li><li>JDBC</li></ul>
+      </div>
+      <div class="skill-box">
+        <h3>Backend Development</h3>
+        <ul><li>REST APIs</li><li>JSON</li><li>JWT Authentication</li></ul>
+      </div>
+      <div class="skill-box">
+        <h3>Databases</h3>
+        <ul><li>PostgreSQL</li><li>MySQL</li></ul>
+      </div>
+      <div class="skill-box">
+        <h3>Development Tools</h3>
+        <ul><li>Git &amp; GitHub</li><li>Maven</li><li>Docker</li><li>Postman</li><li>IntelliJ IDEA</li><li>Eclipse</li><li>VS Code</li></ul>
+      </div>
+      <div class="skill-box">
+        <h3>Testing &amp; Concepts</h3>
+        <ul><li>JUnit 5</li><li>Mockito</li><li>OOP</li></ul>
       </div>
     </div>
   </section>
 
-  <!-- EDUCATION -->
-  <section class="block" id="education">
-    <div class="container">
-      <p class="eyebrow">// education</p>
-      <h2>Education &amp; Credentials</h2>
+  <!-- ========== PROJECTS ========== -->
+  <section class="projects section" id="projects">
+    <div class="section-header">
+      <span>My Work</span>
+      <h2>Projects</h2>
+    </div>
 
-      <div class="card">
-        <h3 class="edu-title">Bachelor of Engineering in Information Technology</h3>
-        <p class="meta">Konkan Gyanpeeth College of Engineering, Karjat | 2022 – 2026 | CGPA: 7.75/10</p>
-      </div>
-
-      <div class="two-col">
-        <div class="card">
-          <h3>Certifications</h3>
-          <div class="list-item">
-            <strong>TCS iON Career Edge – Young Professional</strong>
-            <p class="meta">June 2026</p>
-            <p>Communication, presentation, resume writing, interview skills, business etiquette, problem-solving, IT fundamentals and AI overview.</p>
-          </div>
-          <div class="list-item">
-            <strong>AI for Students: Build Your Own Generative AI Model</strong>
-            <p class="meta">NxtWave AI Workshop | Participation, 4 February 2025</p>
-          </div>
+    <div class="projects-grid">
+      <div class="project-card">
+        <h3>StyleSync: Fashion E-commerce Application</h3>
+        <p class="project-sub">Independent full-stack project</p>
+        <ul class="project-points">
+          <li>Full-stack fashion e-commerce app with a Spring Boot REST backend, PostgreSQL database, HTML/JavaScript storefront and an admin panel.</li>
+          <li>Secure authentication and authorization with Spring Security and JWT, USER and ADMIN roles, plus forgot-password and password-reset.</li>
+          <li>Product catalogue with search, sorting and pagination, and role-based product management for administrators.</li>
+          <li>Shopping cart, Buy Now and checkout supporting Cash on Delivery, Razorpay (test mode only, no real payments) and order tracking.</li>
+          <li>Order management with delivery-address snapshots and status updates from Placed to Delivered.</li>
+          <li>Payment security: prices are read from the database, not trusted from the client, and BigDecimal is used for money.</li>
+          <li>Unit and integration tests with JUnit 5 and Mockito.</li>
+        </ul>
+        <div class="project-tech">
+          <span>Java 21</span><span>Spring Boot</span><span>Spring Security</span><span>JWT</span>
+          <span>PostgreSQL</span><span>JUnit 5</span><span>Mockito</span><span>Razorpay (Test Mode)</span>
+          <span>HTML</span><span>JavaScript</span>
         </div>
-        <div class="card">
-          <h3>Achievements</h3>
-          <div class="list-item">
-            <strong>Participant, Smart India Hackathon 2026</strong>
-          </div>
+        <div class="project-links">
+          <a href="https://stylesync-t7r2.onrender.com" target="_blank" rel="noreferrer">Live Demo</a>
+          <a href="https://github.com/Vaishnavi-Desale31/StyleSync" target="_blank" rel="noreferrer">GitHub</a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <h3>GestureVoiceAI: Hand Gesture to Speech System</h3>
+        <p class="project-sub">Final-year team project</p>
+        <ul class="project-points">
+          <li>Collaborated on a team project that recognizes hand gestures through a webcam and converts them into spoken sentences.</li>
+          <li>Understood the architecture: hand landmark extraction with MediaPipe, gesture classification with TensorFlow/Keras and text-to-speech with pyttsx3.</li>
+          <li>Explored the role of image datasets in gesture recognition and how computer vision and machine learning work together.</li>
+        </ul>
+        <div class="project-tech">
+          <span>Python</span><span>OpenCV</span><span>MediaPipe</span><span>TensorFlow/Keras</span><span>pyttsx3</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/Vaishnavi-Desale31/GestureVoiceAI" target="_blank" rel="noreferrer">GitHub</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- CONTACT -->
-  <section class="block contact" id="contact">
-    <div class="container">
-      <p class="eyebrow">// contact</p>
-      <h2>Get In Touch</h2>
-      <p>I'm looking for Java Backend Developer opportunities. Feel free to reach out.</p>
-      <p style="color:#fff;font-weight:600;margin-bottom:22px">vaishnavidesale7861@gmail.com</p>
-      <div class="actions">
-        <a class="btn" href="https://mail.google.com/mail/?view=cm&fs=1&to=vaishnavidesale7861@gmail.com" target="_blank" rel="noopener">Email me &gt;</a>
-        <a class="btn outline" href="https://www.linkedin.com/in/vaishnavi-desale" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn outline" href="https://github.com/Vaishnavi-Desale31" target="_blank" rel="noopener">GitHub</a>
+  <!-- ========== EDUCATION ========== -->
+  <section class="education section" id="education">
+    <div class="section-header">
+      <span>Education</span>
+      <h2>Academic Journey</h2>
+    </div>
+
+    <div class="education-card">
+      <div class="edu-icon">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>
+      </div>
+      <div class="edu-content">
+        <h3>Bachelor of Engineering in Information Technology</h3>
+        <h4>Konkan Gyanpeeth College of Engineering, Karjat</h4>
+        <p>2022 - 2026</p>
+        <span>CGPA: 7.75/10</span>
+      </div>
+    </div>
+
+    <div class="cert-grid">
+      <div class="cert-card">
+        <h3>Certifications</h3>
+        <div class="cert-item">
+          <strong>TCS iON Career Edge – Young Professional</strong>
+          <small>June 2026</small>
+          <p>Communication, presentation, resume writing, interview skills, business etiquette, problem-solving, IT fundamentals and AI overview.</p>
+        </div>
+        <div class="cert-item">
+          <strong>AI for Students: Build Your Own Generative AI Model</strong>
+          <small>NxtWave AI Workshop | Participation, 4 February 2025</small>
+        </div>
+      </div>
+      <div class="cert-card">
+        <h3>Achievements</h3>
+        <div class="cert-item">
+          <strong>Participant, Smart India Hackathon 2026</strong>
+        </div>
       </div>
     </div>
   </section>
-</main>
 
-<footer>
-  <div class="container">&copy; <span id="year"></span> Vaishnavi Desale</div>
-</footer>
+  <!-- ========== CONTACT ========== -->
+  <section class="contact section" id="contact">
+    <div class="section-header">
+      <span>Let's Connect</span>
+      <h2>Contact Me</h2>
+    </div>
 
-<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+    <div class="contact-container">
+      <div class="contact-card">
+        <h3>Email</h3>
+        <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=vaishnavidesale7861@gmail.com" target="_blank" rel="noreferrer">vaishnavidesale7861@gmail.com</a>
+      </div>
+      <div class="contact-card">
+        <h3>GitHub</h3>
+        <a href="https://github.com/Vaishnavi-Desale31" target="_blank" rel="noreferrer">Visit Profile</a>
+      </div>
+      <div class="contact-card">
+        <h3>LinkedIn</h3>
+        <a href="https://www.linkedin.com/in/vaishnavi-desale" target="_blank" rel="noreferrer">Visit Profile</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>&copy; <span id="year"></span> Vaishnavi Desale. All rights reserved.</p>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
